@@ -5,7 +5,7 @@ export const SITE: Site = {
   author: "Harald Binkle",
   desc: "My developer blog",
   title: "Harald Binkle",
-  ogImage: "harrybin_icon.png",
+  ogImage: "/assets/logo-ai.png",
   lightAndDarkMode: false,
   postPerPage: 10,
 };
@@ -14,7 +14,7 @@ export const LOCALE = ["en-EN"]; // set to [] to use the environment default
 
 export const LOGO_IMAGE = {
   enable: true,
-  svg: false,
+  svg: true,
   width: 50,
   height: 50,
 };

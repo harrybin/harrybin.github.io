@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="https://harrybin.de/assets/logo.png" alt="Harald Binkle logo" width="112" height="112" />
+  <img src="https://harrybin.de/assets/logo-ai.png" alt="Harald Binkle logo" width="112" height="112" />
 
-  # Harald Binkle
+# Harald Binkle
 
-  **Principal Consultant @ Xebia · Microsoft MVP · Speaker · Trainer**
+**Principal Consultant @ Xebia · Microsoft MVP · Speaker · Trainer**
 
-  *Building modern developer workflows with GitHub Copilot, AI agents, React, TypeScript and DevOps.*
+_Building modern developer workflows with GitHub Copilot, AI agents, React, TypeScript and DevOps._
 
   <p>
     <a href="https://github.com/harrybin"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-harrybin-181717?style=for-the-badge&logo=github" /></a>
@@ -33,12 +33,12 @@ I help teams adopt practical AI workflows, especially around **GitHub Copilot**,
 
 ## Featured work
 
-| Project | What it highlights |
-| --- | --- |
-| [`visuals-mcp`](https://github.com/harrybin/visuals-mcp) | MCP server for interactive visualizations such as tables, charts, trees and master-detail views |
-| [`presentations`](https://github.com/harrybin/presentations) | Public conference talks and workshop decks around Copilot, AI, Dev Containers and frontend topics |
-| [`harrybin.github.io`](https://github.com/harrybin/harrybin.github.io) | My developer blog with articles on GitHub Copilot, React, AI workflows and speaking updates |
-| [`react-common`](https://github.com/harrybin/react-common) | Reusable React utilities and shared frontend building blocks *(outdating)* |
+| Project                                                                | What it highlights                                                                                |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [`visuals-mcp`](https://github.com/harrybin/visuals-mcp)               | MCP server for interactive visualizations such as tables, charts, trees and master-detail views   |
+| [`presentations`](https://github.com/harrybin/presentations)           | Public conference talks and workshop decks around Copilot, AI, Dev Containers and frontend topics |
+| [`harrybin.github.io`](https://github.com/harrybin/harrybin.github.io) | My developer blog with articles on GitHub Copilot, React, AI workflows and speaking updates       |
+| [`react-common`](https://github.com/harrybin/react-common)             | Reusable React utilities and shared frontend building blocks _(outdating)_                        |
 
 ## Speaking & community
 

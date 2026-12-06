@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1280" role="img" aria-labelledby="title description">
+  <title id="title">KI-Logo von Harrybin</title>
+  <desc id="description">Dunkler Roboterkopf mit einem blauen Unendlichkeitssymbol als Augen und einem Hashtag.</desc>
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1a1b24"/>
+      <stop offset="1" stop-color="#06080e"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#202129"/>
+      <stop offset="1" stop-color="#181a23"/>
+    </linearGradient>
+    <linearGradient id="robot" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3a3b47"/>
+      <stop offset="1" stop-color="#30313d"/>
+    </linearGradient>
+    <clipPath id="badge-clip">
+      <circle cx="623" cy="611" r="486"/>
+    </clipPath>
+  </defs>
+  <circle cx="623" cy="623" r="550" fill="url(#rim)"/>
+  <circle cx="623" cy="611" r="486" fill="url(#badge)"/>
+  <g clip-path="url(#badge-clip)">
+    <path fill="#0c101b" opacity=".8" d="M849 449 1180 780l-1 365-515 34-364-364z"/>
+  </g>
+  <g fill="url(#robot)">
+    <path d="M603 282h45v104h-45z"/>
+    <circle cx="626" cy="255" r="51"/>
+    <rect x="260" y="537" width="115" height="203" rx="57"/>
+    <rect x="875" y="537" width="115" height="203" rx="57"/>
+    <path d="M625 350c-208 0-317 93-317 296 0 201 107 299 317 299s317-98 317-299c0-203-109-296-317-296z"/>
+  </g>
+  <path fill="#0c0e16" d="M511 443h228c109 0 166 57 166 179v41c0 104-53 155-163 155H507c-109 0-161-51-161-155v-41c0-122 56-179 165-179z"/>
+  <path fill="none" stroke="#0c0e16" stroke-linecap="round" stroke-width="29" d="M562 868c35 28 91 29 126 0"/>
+  <g fill="none" stroke="#27bbed" stroke-linecap="round" stroke-linejoin="round" stroke-width="37">
+    <path d="M535 520 527 512c-8-7-17-7-25 1l-74 70c-5 5-8 12-8 20v69c0 8 3 15 9 21l74 58c8 8 17 8 25 0l192-237c8-9 19-9 28-1l75 70c5 5 8 12 8 20v69c0 8-3 15-9 21l-74 58c-8 8-19 8-27 0L536 519"/>
+  </g>
+  <path fill="#27bbed" d="m513 590 13 0-4 30h19l4-30h12l-4 30h13v11h-15l-4 25h15v11h-17l-4 27h-12l4-27h-19l-4 27h-12l4-27h-15v-11h17l4-25h-15v-11h17zm7 41-4 25h19l4-25z" fill-rule="evenodd"/>
+</svg>
