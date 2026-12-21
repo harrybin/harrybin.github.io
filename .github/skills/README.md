@@ -8,7 +8,7 @@ Use these skills when you want better composability in agent mode.
 
 1. `linkedin-post-from-blog`
    - Path: `.github/skills/linkedin-post-from-blog/SKILL.md`
-   - Purpose: Generate a concise, engaging LinkedIn post from a blog post in context.
+   - Purpose: Create a concise LinkedIn post and store it in `.github/social/` for promotion.
 
 2. `create-blog-post-from-brief`
    - Path: `.github/skills/create-blog-post-from-brief/SKILL.md`
