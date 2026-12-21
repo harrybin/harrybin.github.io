@@ -14,7 +14,6 @@ tags:
   - Learning
   - Open Source
 description: How LearnOnTheRoad turns otherwise idle travel time into an audio-first way to prepare for Microsoft certifications on a phone, in the car, or on the go.
-ogImage: /assets/learn-on-the-road/content-pipeline.png
 ---
 
 ## Make time for learning while travelling
