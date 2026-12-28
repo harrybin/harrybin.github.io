@@ -4,23 +4,22 @@ import "@styles/base.css";
 import { ClientRouter } from "astro:transitions";
 
 const googleSiteVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
-
-export interface Props {
+interface Props {
   title?: string;
   author?: string;
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
+  comments?: boolean;
 }
-
 const {
   title = SITE.title,
   author = SITE.author,
   description = SITE.desc,
   ogImage = SITE.ogImage,
   canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
+  comments = false,
 } = Astro.props;
-
 const socialImageURL = new URL(
   ogImage ?? SITE.ogImage ?? "og.png",
   Astro.url.origin
@@ -28,49 +27,66 @@ const socialImageURL = new URL(
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="referrer" content="no-referrer" />
+    <script
+      is:inline
+      src="/giscus-session.js"
+      data-giscus-page={comments ? "comments" : "analytics"}
+    ></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="/assets/logo-ai.svg" />
     <link rel="apple-touch-icon" href="/assets/logo-ai.png" />
     <link rel="canonical" href={canonicalURL} />
     <meta name="generator" content={Astro.generator} />
-
-    <!-- General Meta Tags -->
     <title>{title}</title>
-    <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={author} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-
-    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={socialImageURL} />
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={socialImageURL} />
-
-    <!-- Google Font -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-
-    <meta name="theme-color" content="" />
-
+    <meta name="theme-color" content="#faf8f6" />
+    <script is:inline>
+      (() => {
+        const setTheme = (targetDocument, theme) => {
+          targetDocument.documentElement.setAttribute("data-theme", theme);
+          targetDocument
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", theme === "dark" ? "#0c1116" : "#faf8f6");
+        };
+        const applyTheme = () => {
+          let stored;
+          try {
+            stored = localStorage.getItem("theme");
+          } catch {
+            // The system preference still works with storage blocked.
+          }
+          setTheme(document, stored === "light" || stored === "dark" ? stored :
+            matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        };
+        applyTheme();
+        document.addEventListener("astro:before-swap", event => {
+          setTheme(event.newDocument, document.documentElement.getAttribute("data-theme"));
+        });
+      })();
+    </script>
     {
-      // If PUBLIC_GOOGLE_SITE_VERIFICATION is set in the environment variable,
-      // include google-site-verification tag in the heading
-      // Learn more: https://support.google.com/webmasters/answer/9008080#meta_tag_verification&zippy=%2Chtml-tag
       googleSiteVerification && (
         <meta
           name="google-site-verification"
@@ -78,89 +94,170 @@ const socialImageURL = new URL(
         />
       )
     }
-
-    <ClientRouter />
-    <script is:inline src="/toggle-theme.js"></script>
+    <!-- Without ClientRouter here, neither direction can swap between a Clarity
+         document and a Giscus document. Astro full-loads non-router destinations. -->
+    {comments && <ClientRouter />}
   </head>
   <body>
     <slot />
-    <div
-      id="cookie-banner"
-      style="position:fixed;bottom:0;left:0;width:100%;background:#222;color:#fff;padding:1rem;z-index:1000;display:none;justify-content:center;align-items:center;gap:1rem;font-size:1rem;"
-    >
-      <span>
-        This site uses cookies for analytics (Microsoft Clarity). By clicking
-        Accept, you consent to the use of cookies for analytics purposes. See
-        our <a href="/privacy" style="color:#4fd1c5;text-decoration:underline;"
-          >privacy policy</a
-        >.
-      </span>
-      <button
-        id="cookie-accept"
-        style="background:#4fd1c5;color:#222;padding:0.5rem 1rem;border:none;border-radius:4px;cursor:pointer;"
-        >Accept</button
-      >
-    </div>
-    <script is:inline>
-      (function () {
-        const consentKey = "cookieConsentV2";
-
-        function initializeCookieBanner() {
+    {!comments && (
+      <div id="cookie-banner" class="cookie-banner" hidden>
+        <p>
+          Allow Microsoft Clarity to record visits and interactions for heatmaps
+          and session replay? See the <a href="/privacy">privacy policy</a>.
+        </p>
+        <button id="cookie-accept" type="button">Accept analytics</button>
+        <button id="cookie-decline" type="button">Reject analytics</button>
+      </div>
+      <p id="consent-status" class="margin-shell" role="status"></p>
+      <script is:inline>
+        (() => {
+          const key = "clarityConsentV3";
           const banner = document.getElementById("cookie-banner");
-          const acceptButton = document.getElementById("cookie-accept");
-          if (!banner || !acceptButton) return;
-
-          if (window.localStorage.getItem(consentKey) === "true") {
-            banner.style.display = "none";
-            window.dispatchEvent(new Event("cookieConsentGiven"));
-          } else {
-            banner.style.display = "flex";
+          const status = document.getElementById("consent-status");
+          let tag;
+          let stopping = false;
+          let decision;
+          const read = () => {
+            try {
+              return localStorage.getItem(key);
+            } catch {
+              return undefined;
+            }
+          };
+          const off = new URL(location.href).searchParams.get("clarity") === "off";
+          if (off) {
+            status.textContent = "Analytics is off on this page. To remove a saved choice, clear this site's browser data.";
           }
-
-          acceptButton.onclick = function () {
-            window.localStorage.setItem(consentKey, "true");
-            banner.style.display = "none";
-            window.dispatchEvent(new Event("cookieConsentGiven"));
+          const canTrack = () => {
+            try {
+              return !off && window.giscusPage?.comments === false &&
+                window.giscusPage.status === "clean" &&
+                localStorage.getItem("giscus-session") === null &&
+                !new URL(location.href).searchParams.has("giscus") &&
+                (!document.referrer || !new URL(document.referrer).searchParams.has("giscus"));
+            } catch {
+              return false;
+            }
           };
-        }
-
-        initializeCookieBanner();
-        document.addEventListener("astro:page-load", initializeCookieBanner);
-      })();
-    </script>
-    <script is:inline>
-      // Only activate Clarity after consent
-      function loadClarity() {
-        (function (c, l, a, r, i, t, y) {
-          c[a] =
-            c[a] ||
-            function () {
-              (c[a].q = c[a].q || []).push(arguments);
+          const signal = value => window.clarity?.("consentv2", {
+            ad_Storage: "denied", analytics_Storage: value,
+          });
+          function loadClarity() {
+            if (tag || stopping || !canTrack() || read() !== "true") return;
+            window.clarity = window.clarity || function () {
+              (window.clarity.q = window.clarity.q || []).push(arguments);
             };
-          t = l.createElement(r);
-          t.async = 1;
-          t.src = "https://www.clarity.ms/tag/" + i;
-          y = l.getElementsByTagName(r)[0];
-          y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "sb1flusu90");
-        const clarityUserId =
-          window.localStorage.getItem("userId") || "anonymous";
-        const clarityPageId = window.location.pathname;
-        window.clarityQueue = window.clarityQueue || [];
-        window.clarity =
-          window.clarity ||
-          function () {
-            window.clarityQueue.push(arguments);
+            signal("granted");
+            tag = document.createElement("script");
+            tag.async = true;
+            tag.src = "https://www.clarity.ms/tag/sb1flusu90";
+            document.head.append(tag);
+          }
+          function stopClarity(saved) {
+            if (stopping) return;
+            stopping = true;
+            try {
+              if (tag) signal("denied");
+            } finally {
+              // ConsentV2 denial alone can still allow cookieless collection.
+              if (!saved) {
+                const url = new URL(location.href);
+                url.searchParams.set("clarity", "off");
+                location.replace(url.href);
+              } else if (tag) {
+                location.reload();
+              }
+            }
+          }
+          const refresh = () => {
+            const saved = read();
+            if (tag && (saved !== "true" || !canTrack())) {
+              stopClarity(saved !== undefined);
+              return;
+            }
+            banner.hidden = !canTrack() || saved !== null || decision !== undefined;
+            loadClarity();
           };
-        window.clarity("identify", clarityUserId, undefined, clarityPageId);
-      }
-      if (window.localStorage.getItem("cookieConsentV2") === "true") {
-        loadClarity();
-      } else {
-        window.addEventListener("cookieConsentGiven", loadClarity, {
-          once: true,
-        });
-      }
-    </script>
+          const reject = () => {
+            decision = false;
+            let saved = false;
+            try {
+              localStorage.setItem(key, "false");
+              saved = true;
+            } catch {
+              try {
+                localStorage.removeItem(key);
+                saved = true;
+              } catch {
+                // No persistent change is possible; leave the recording document.
+              }
+            }
+            banner.hidden = true;
+            if (saved) status.textContent = "Analytics is off in this browser.";
+            stopClarity(saved);
+          };
+          document.getElementById("cookie-accept").addEventListener("click", () => {
+            if (stopping || !canTrack() || read() === undefined) return;
+            try {
+              localStorage.setItem(key, "true");
+              decision = true;
+              refresh();
+            } catch {
+              status.textContent = "The browser could not save your choice. Analytics is off.";
+            }
+          });
+          document.getElementById("cookie-decline").addEventListener("click", reject);
+          document.getElementById("consent-withdraw")?.addEventListener("click", reject);
+          window.addEventListener("pageshow", refresh);
+          window.addEventListener("storage", event => {
+            if (event.key === key || event.key === "giscus-session" || event.key === null) refresh();
+          });
+          refresh();
+        })();
+      </script>
+    )}
   </body>
 </html>
+<style is:global>
+  .cookie-banner {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    color: rgb(var(--color-text-base));
+    background: rgb(var(--color-card));
+    border-top: 1px solid rgb(var(--color-border));
+    font-size: 0.875rem;
+  }
+  .cookie-banner[hidden] {
+    display: none;
+  }
+  .cookie-banner p {
+    margin: 0;
+    max-width: 760px;
+  }
+  .cookie-banner a {
+    text-decoration: underline;
+  }
+  .cookie-banner button {
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    color: #000;
+    background: rgb(var(--color-accent));
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  @media (max-width: 640px) {
+    .cookie-banner {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+</style>

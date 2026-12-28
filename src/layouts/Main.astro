@@ -1,48 +1,45 @@
 ---
-import Breadcrumbs from "@components/Breadcrumbs.astro";
-
-interface StringTitleProp {
-  pageTitle: string;
+interface Props {
+  pageTitle: string | [string, string];
   pageDesc?: string;
+  titleTransition?: string;
 }
-
-interface ArrayTitleProp {
-  pageTitle: [string, string];
-  titleTransition: string;
-  pageDesc?: string;
-}
-
-export type Props = StringTitleProp | ArrayTitleProp;
-
-const { props } = Astro;
+const { pageTitle, pageDesc, titleTransition } = Astro.props;
 ---
 
-<Breadcrumbs />
-<main id="main-content">
-  {
-    "titleTransition" in props ? (
-      <h1>
-        {props.pageTitle[0]}
-        <span transition:name={props.titleTransition}>
-          {props.pageTitle[1]}
-        </span>
-      </h1>
-    ) : (
-      <h1>{props.pageTitle}</h1>
-    )
-  }
-  <p>{props.pageDesc}</p>
+<main id="main-content" class="margin-shell simple-main">
+  <header class="simple-header">
+    <div class="margin-kicker">Explore</div>
+    {
+      Array.isArray(pageTitle) ? (
+        <h1 class="margin-heading">
+          {pageTitle[0]}{" "}
+          <span transition:name={titleTransition}>{pageTitle[1]}</span>
+        </h1>
+      ) : (
+        <h1 class="margin-heading">{pageTitle}</h1>
+      )
+    }
+    {pageDesc && <p>{pageDesc}</p>}
+  </header>
   <slot />
 </main>
-
 <style>
-  #main-content {
-    @apply mx-auto w-full max-w-3xl px-4 pb-12;
+  .simple-main {
+    padding-top: 62px;
+    padding-bottom: 80px;
   }
-  #main-content h1 {
-    @apply text-2xl font-semibold sm:text-3xl;
+  .simple-header {
+    max-width: 720px;
+    margin-bottom: 44px;
   }
-  #main-content p {
-    @apply mb-6 mt-2 italic;
+  .simple-header h1 {
+    margin: 14px 0;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+  .simple-header p {
+    margin: 0;
+    color: rgb(var(--color-muted));
+    font-size: 17px;
   }
 </style>

@@ -9,11 +9,11 @@ const { type, title } = Astro.props;
 
 <aside
   class:list={[
-    "rounded p-[1em] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-    type === "success" && "bg-green-700",
-    type === "warning" && "bg-yellow-600",
-    type === "info" && "bg-sky-800",
-    type === "error" && "bg-red-700",
+    "blog-hint rounded p-[1em] [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+    type === "success" && "bg-green-700 text-white",
+    type === "warning" && "bg-yellow-600 text-black",
+    type === "info" && "bg-sky-800 text-white",
+    type === "error" && "bg-red-700 text-white",
   ]}
 >
   {title && <p class="mt-0 italic">{title}</p>}

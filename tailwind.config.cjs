@@ -1,23 +1,30 @@
 function withOpacity(variableName) {
-  return ({ opacityValue }) => {
-    if (opacityValue !== undefined) {
-      return `rgba(var(${variableName}), ${opacityValue})`;
-    }
-    return `rgb(var(${variableName}))`;
-  };
+  return ({ opacityValue }) =>
+    opacityValue === undefined
+      ? `rgb(var(${variableName}))`
+      : `rgba(var(${variableName}), ${opacityValue})`;
 }
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ["./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}"],
+  darkMode: ["class", '[data-theme="dark"]'],
   theme: {
-    // Remove the following screen breakpoint or add other breakpoints
-    // if one breakpoint is not enough for you
-    screens: {
-      sm: "640px",
-    },
-
     extend: {
+      screens: { md: "768px", lg: "1024px", xl: "1280px" },
+      colors: {
+        bg: "rgb(var(--color-fill))",
+        surface: "rgb(var(--color-card))",
+        ink: "rgb(var(--color-text-base))",
+        body: "rgb(var(--color-body))",
+        muted: "rgb(var(--color-muted))",
+        faint: "rgb(var(--color-faint))",
+        accent: {
+          DEFAULT: "rgb(var(--color-accent))",
+          deep: "rgb(var(--color-accent-deep))",
+          soft: "rgb(var(--color-accent-soft))",
+        },
+      },
       textColor: {
         skin: {
           base: withOpacity("--color-text-base"),
@@ -34,11 +41,6 @@ module.exports = {
           "card-muted": withOpacity("--color-card-muted"),
         },
       },
-      outlineColor: {
-        skin: {
-          fill: withOpacity("--color-accent"),
-        },
-      },
       borderColor: {
         skin: {
           line: withOpacity("--color-border"),
@@ -53,21 +55,11 @@ module.exports = {
         },
         transparent: "transparent",
       },
+      outlineColor: { skin: { fill: withOpacity("--color-accent") } },
       fontFamily: {
-        mono: ["IBM Plex Mono", "monospace"],
-      },
-
-      typography: {
-        DEFAULT: {
-          css: {
-            pre: {
-              color: false,
-            },
-            code: {
-              color: false,
-            },
-          },
-        },
+        sans: ["Inter", "-apple-system", "system-ui", "sans-serif"],
+        serif: ["Fraunces", "Georgia", "serif"],
+        mono: ["JetBrains Mono", "monospace"],
       },
     },
   },

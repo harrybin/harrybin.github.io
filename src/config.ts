@@ -3,10 +3,10 @@ import type { Site, SocialObjects } from "./types";
 export const SITE: Site = {
   website: "https://harrybin.de/", // replace this with your deployed domain
   author: "Harald Binkle",
-  desc: "My developer blog",
+  desc: "Practical notes on software engineering, GitHub Copilot, AI tooling and making useful things.",
   title: "Harald Binkle",
   ogImage: "/assets/logo-ai.png",
-  lightAndDarkMode: false,
+  lightAndDarkMode: true,
   postPerPage: 10,
 };
 
@@ -15,8 +15,8 @@ export const LOCALE = ["en-EN"]; // set to [] to use the environment default
 export const LOGO_IMAGE = {
   enable: true,
   svg: true,
-  width: 50,
-  height: 50,
+  width: 42,
+  height: 42,
 };
 
 export const SOCIALS: SocialObjects = [

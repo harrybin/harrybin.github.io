@@ -1,0 +1,87 @@
+---
+import Layout from "@layouts/Layout.astro";
+import Header from "@components/Header.astro";
+import Footer from "@components/Footer.astro";
+---
+
+<Layout
+  title="Privacy | Harald Binkle"
+  description="Privacy information for harrybin.de"
+>
+  <Header />
+  <main id="main-content" class="margin-shell privacy-page">
+    <header>
+      <div class="margin-kicker">Privacy</div><h1 class="margin-heading">
+        Privacy information
+      </h1>
+    </header>
+    <div class="prose">
+      <p>
+        This static website does not require an account and does not provide
+        contact forms or a newsletter.
+      </p>
+      <h2>Comments through Giscus</h2>
+      <p>
+        Comments are provided by Giscus and GitHub Discussions. If the comment
+        widget can initialize, your browser automatically connects to giscus.app
+        when you open an article, before you interact with the widget. Giscus
+        receives your IP address, the article URL (including query parameters
+        except the Giscus sign-in parameter), and configuration for the
+        discussion. If you sign in with GitHub, the session returned by Giscus
+        is stored in this site's browser local storage under <code
+          >giscus-session</code
+        > and sent to giscus.app in the widget request on subsequent articles.
+        To remove that session, sign out in the widget or clear this site's
+        browser data. GitHub also processes account information and interactions
+        under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          >privacy statement</a
+        >.
+      </p>
+      <h2>Optional analytics</h2>
+      <p>
+        Microsoft Clarity is not loaded on articles, on Giscus sign-in returns,
+        or when this browser already holds a Giscus session. On other eligible
+        pages, it loads only if you accept analytics. It can
+        record visits, page content, clicks, scrolling and other interactions
+        for heatmaps and session replay, and can use cookies to link page views.
+        Microsoft receives and processes this data under its <a
+          href="https://privacy.microsoft.com/privacystatement">privacy statement</a
+        >. The site stores your choice in browser local storage as <code
+          >clarityConsentV3</code
+        >.
+      </p>
+      <p>
+        Comments and analytics run on separate pages but share this website's
+        browser storage. If an analytics page is open in one tab while you sign
+        in to comments in another, the analytics script could technically access
+        the sign-in session until that page reloads.
+      </p>
+      <p>
+        Use the button below to turn off analytics in this browser, or clear
+        this site's browser data. Turning analytics off does not delete data
+        already sent to Microsoft.
+      </p>
+      <p><button id="consent-withdraw" type="button">Turn off analytics</button></p>
+      <h2>External fonts</h2>
+      <p>
+        The page loads Google Fonts. Your browser connects to Google's font
+        delivery infrastructure to retrieve font files.
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+<style>
+  .privacy-page {
+    padding-top: 62px;
+    padding-bottom: 90px;
+  }
+  .privacy-page header {
+    max-width: 720px;
+    margin: 0 auto 44px;
+  }
+  .privacy-page h1 {
+    margin-top: 14px;
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+  }
+</style>

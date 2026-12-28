@@ -6,11 +6,7 @@ import Main from "@layouts/Main.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import SearchBar from "@components/Search";
-
-// Retrieve all articles
 const posts = await getCollection("blog", ({ data }) => !data.draft);
-
-// List of items to search in
 const searchList = posts.map(({ data }) => ({
   title: data.title,
   description: data.description,
@@ -20,8 +16,63 @@ const searchList = posts.map(({ data }) => ({
 
 <Layout title={`Search | ${SITE.title}`}>
   <Header activeNav="search" />
-  <Main pageTitle="Search" pageDesc="Search any article ...">
-    <SearchBar client:load searchList={searchList} />
-  </Main>
+  <Main
+    pageTitle="Search"
+    pageDesc="Find an article by title, description or topic."
+    ><SearchBar client:load searchList={searchList} /></Main
+  >
   <Footer />
 </Layout>
+<style is:global>
+  .search-field {
+    display: flex;
+    align-items: center;
+    max-width: 760px;
+    border-bottom: 2px solid rgb(var(--color-border));
+    transition: border-color 0.15s;
+  }
+  .search-field:focus-within {
+    border-color: rgb(var(--color-accent));
+  }
+  .search-field span {
+    padding: 0 12px;
+    color: rgb(var(--color-faint));
+    font-size: 28px;
+  }
+  .search-field input {
+    width: 100%;
+    padding: 18px 0;
+    color: rgb(var(--color-text-base));
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font-family: "Fraunces", serif;
+    font-size: 24px;
+  }
+  .search-field input::placeholder {
+    color: rgb(var(--color-faint));
+  }
+  .search-status {
+    margin-top: 16px;
+    color: rgb(var(--color-faint));
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+  }
+  .search-results {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 34px;
+    padding: 0;
+  }
+  .search-results:empty {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .search-results {
+      grid-template-columns: 1fr;
+    }
+    .search-field input {
+      font-size: 19px;
+    }
+  }
+</style>
