@@ -4,21 +4,72 @@ import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
 import Layout from "@layouts/Layout.astro";
 import Main from "@layouts/Main.astro";
-import Tag from "@components/Tag.astro";
 import getUniqueTags from "@utils/getUniqueTags";
 import { SITE } from "@config";
-
-const posts = await getCollection("blog");
-
-let tags = getUniqueTags(posts);
+const tags = getUniqueTags(
+  await getCollection("blog", ({ data }) => !data.draft)
+);
 ---
 
 <Layout title={`Tags | ${SITE.title}`}>
   <Header activeNav="tags" />
-  <Main pageTitle="Tags" pageDesc="All the tags used in posts.">
-    <ul>
-      {tags.map(tag => <Tag name={tag} size="lg" />)}
-    </ul>
+  <Main pageTitle="Tags" pageDesc="Browse the journal by topic.">
+    <div class="tag-cloud">
+      {
+        tags.map(tag => (
+          <a href={`/tags/${tag}`}>
+            #{tag} <span>→</span>
+          </a>
+        ))
+      }
+    </div>
   </Main>
   <Footer />
 </Layout>
+<style>
+  .tag-cloud {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid rgb(var(--color-border));
+  }
+  .tag-cloud a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    padding: 0 16px;
+    color: rgb(var(--color-text-base));
+    border-right: 1px solid rgb(var(--color-border));
+    border-bottom: 1px solid rgb(var(--color-border));
+    font-family: "Fraunces", serif;
+  }
+  .tag-cloud a:nth-child(3n) {
+    border-right: 0;
+  }
+  .tag-cloud a:hover {
+    color: rgb(var(--color-accent-soft));
+    background: rgb(var(--color-card));
+  }
+  .tag-cloud span {
+    color: rgb(var(--color-faint));
+  }
+  @media (max-width: 760px) {
+    .tag-cloud {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tag-cloud a:nth-child(3n) {
+      border-right: 1px solid rgb(var(--color-border));
+    }
+    .tag-cloud a:nth-child(2n) {
+      border-right: 0;
+    }
+  }
+  @media (max-width: 460px) {
+    .tag-cloud {
+      grid-template-columns: 1fr;
+    }
+    .tag-cloud a {
+      border-right: 0 !important;
+    }
+  }
+</style>

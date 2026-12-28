@@ -3,136 +3,261 @@ import { getCollection } from "astro:content";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
-import LinkButton from "@components/LinkButton.astro";
-import Hr from "@components/Hr.astro";
 import Card from "@components/Card";
 import getSortedPosts from "@utils/getSortedPosts";
 import slugify from "@utils/slugify";
 
-const posts = await getCollection("blog");
-
-const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
+const posts = getSortedPosts(
+  await getCollection("blog", ({ data }) => !data.draft)
+);
+const featured = posts.find(({ data }) => data.featured) || posts[0];
+const recent = posts.filter(post => post !== featured).slice(0, 6);
+const featuredImage = featured?.data.ogImage;
+const featuredImageUrl =
+  typeof featuredImage === "string" ? featuredImage : featuredImage?.src;
 ---
 
 <Layout>
   <Header />
   <main id="main-content">
-    <section id="hero">
-      <a
-        target="_blank"
-        href="/rss.xml"
-        class="rss-link"
-        aria-label="rss feed"
-        title="RSS Feed"
-      >
-        <svg xmlns="http://www.w3.org/2000/svg" class="rss-icon"
-          ><path
-            d="M19 20.001C19 11.729 12.271 5 4 5v2c7.168 0 13 5.832 13 13.001h2z"
-          ></path><path
-            d="M12 20.001h2C14 14.486 9.514 10 4 10v2c4.411 0 8 3.589 8 8.001z"
-          ></path><circle cx="6" cy="18" r="2"></circle>
-        </svg>
-        <h1 class="mr-40" style="font-size: large;">RSS</h1>
-      </a>
-      <h1 class="inline-block">harrybin</h1>
-      <p>Hello and welcome to my blog.</p>
-      <p>
-        Here you find short developer posts all around my passion and interests.
-      </p>
-      <p>Most of these are topics regarding React, Material-UI, and related.</p>
-    </section>
-
-    <Hr />
-
     {
-      featuredPosts.length > 0 && (
-        <>
-          <section id="featured">
-            <h2>Featured</h2>
-            <ul>
-              {featuredPosts.map(({ data }) => (
-                <Card
-                  href={`/posts/${slugify(data)}`}
-                  frontmatter={data}
-                  secHeading={false}
-                />
-              ))}
-            </ul>
-          </section>
-          <Hr />
-        </>
+      featured && (
+        <section class="margin-shell hero">
+          <div class="hero-copy">
+            <div class="margin-kicker">
+              Featured journal · {featured.data.tags?.[0] || "Development"}
+            </div>
+            <h1 class="margin-heading">
+              <a href={`/posts/${slugify(featured.data)}`}>
+                {featured.data.title}
+              </a>
+            </h1>
+            <p class="hero-deck">{featured.data.description}</p>
+            <div class="hero-meta">
+              <>
+                <span>Harald Binkle</span>
+                <span>·</span>
+                <time>
+                  {new Date(featured.data.pubDatetime).toLocaleDateString(
+                    "en-US",
+                    { month: "short", day: "numeric", year: "numeric" }
+                  )}
+                </time>
+              </>
+            </div>
+            <a class="margin-button" href={`/posts/${slugify(featured.data)}`}>
+              Read the feature <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <a
+            class="hero-media"
+            href={`/posts/${slugify(featured.data)}`}
+            aria-label={`Read ${featured.data.title}`}
+          >
+            {featuredImageUrl ? (
+              <img src={featuredImageUrl} alt="" loading="eager" />
+            ) : (
+              <div class="hero-mark">
+                <img src="/assets/logo-ai.svg" alt="" />
+                <span>Harald Binkle</span>
+              </div>
+            )}
+          </a>
+        </section>
       )
     }
 
-    <section id="recent-posts">
-      <h2>Recent Posts</h2>
-      <ul>
+    <section class="margin-shell latest-section">
+      <div class="section-head">
+        <h2 class="margin-kicker">Latest stories</h2><a href="/posts"
+          >View all posts →</a
+        >
+      </div>
+      <ul class="card-grid">
         {
-          sortedPosts
-            .filter(({ data }) => !data.featured)
-            .map(
-              ({ data }, index) =>
-                index < 6 && (
-                  <Card
-                    href={`/posts/${slugify(data)}`}
-                    frontmatter={data}
-                    secHeading={false}
-                  />
-                )
-            )
+          recent.map(({ data }) => (
+            <Card
+              href={`/posts/${slugify(data)}`}
+              frontmatter={data}
+              secHeading={false}
+            />
+          ))
         }
       </ul>
-      <div class="all-posts-btn-wrapper">
-        <LinkButton href="/posts">
-          All Posts
-          <svg xmlns="http://www.w3.org/2000/svg"
-            ><path
-              d="m11.293 17.293 1.414 1.414L19.414 12l-6.707-6.707-1.414 1.414L15.586 11H6v2h9.586z"
-            ></path>
-          </svg>
-        </LinkButton>
+    </section>
+
+    <section class="editorial-band">
+      <div class="margin-shell editorial-grid">
+        <div>
+          <div class="margin-kicker">In depth</div><h2 class="margin-heading">
+            Software development, explained from the workbench.
+          </h2><p>
+            Practical field notes on GitHub Copilot, AI-assisted delivery, 3D
+            printing and the decisions behind working systems.
+          </p>
+        </div>
+        <div class="topic-list">
+          <a href="/tags/github-copilot">GitHub Copilot <span>→</span></a><a
+            href="/tags/mcp">MCP <span>→</span></a
+          ><a href="/tags/android">Android <span>→</span></a>
+        </div>
       </div>
     </section>
   </main>
-
   <Footer />
 </Layout>
-
 <style>
-  /* ===== Hero Section ===== */
-  #hero {
-    @apply pb-6 pt-8;
+  .hero {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 70px;
+    align-items: end;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    border-bottom: 1px solid rgb(var(--color-border));
   }
-  #hero h1 {
-    @apply my-4 inline-block text-3xl font-bold sm:my-8 sm:text-5xl;
+  .hero h1 {
+    margin: 18px 0 22px;
+    font-size: clamp(2.5rem, 5vw, 4.35rem);
   }
-  #hero .rss-link {
-    @apply mb-6;
+  .hero h1 a:hover {
+    color: rgb(var(--color-accent-soft));
   }
-  #hero .rss-icon {
-    @apply mb-2 h-6 w-6 scale-110 fill-skin-accent sm:mb-3 sm:scale-125;
+  .hero-deck {
+    max-width: 690px;
+    margin: 0;
+    color: rgb(var(--color-muted));
+    font-size: 17px;
+    line-height: 1.7;
   }
-  #hero p {
-    @apply my-2;
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0;
+    color: rgb(var(--color-faint));
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
   }
-  .social-wrapper {
-    @apply mt-4 flex flex-col sm:flex-row sm:items-center;
+  .hero-media {
+    min-height: 330px;
+    height: 100%;
+    overflow: hidden;
+    background: rgb(var(--color-card));
+    border-radius: 3px;
   }
-  .social-links {
-    @apply mb-1 mr-2 whitespace-nowrap sm:mb-0;
+  .hero-media > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-
-  /* ===== Featured & Recent Posts Sections ===== */
-  #featured,
-  #recent-posts {
-    @apply pb-6 pt-12;
+  .hero-mark {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    background: linear-gradient(
+      145deg,
+      rgb(var(--color-card)),
+      rgb(var(--color-card-muted))
+    );
   }
-  #featured h2,
-  #recent-posts h2 {
-    @apply text-2xl font-semibold tracking-wide;
+  .hero-mark img {
+    width: 150px;
+    height: 150px;
   }
-  .all-posts-btn-wrapper {
-    @apply my-8 text-center;
+  .hero-mark span {
+    color: rgb(var(--color-muted));
+    font-family: "Fraunces", serif;
+    font-size: 22px;
+  }
+  .latest-section {
+    padding-top: 46px;
+    padding-bottom: 72px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgb(var(--color-border));
+  }
+  .section-head a {
+    color: rgb(var(--color-muted));
+    font-size: 12px;
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 34px;
+    padding: 0;
+    list-style: none;
+  }
+  .editorial-band {
+    color: #d9e1e4;
+    background: #17222a;
+  }
+  .editorial-band :global(.margin-kicker) {
+    color: #7bdffa;
+  }
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 80px;
+    padding-top: 58px;
+    padding-bottom: 58px;
+  }
+  .editorial-grid h2 {
+    margin: 14px 0;
+    color: #f5f6f4;
+    font-size: 36px;
+  }
+  .editorial-grid p {
+    max-width: 650px;
+    margin: 0;
+    color: #a9b6bc;
+  }
+  .topic-list {
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
+  }
+  .topic-list a {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    color: #f0f4f5;
+    font-family: "Fraunces", serif;
+    font-size: 18px;
+  }
+  @media (max-width: 900px) {
+    .hero,
+    .editorial-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .hero-media {
+      min-height: 260px;
+    }
+    .card-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .hero {
+      padding-top: 42px;
+      padding-bottom: 46px;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+    }
+    .card-grid {
+      grid-template-columns: 1fr;
+    }
+    .editorial-grid h2 {
+      font-size: 30px;
+    }
   }
 </style>

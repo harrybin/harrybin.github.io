@@ -3,40 +3,37 @@ import { SITE } from "@config";
 import Layout from "@layouts/Layout.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/Footer.astro";
-import LinkButton from "@components/LinkButton.astro";
 ---
 
-<Layout title={`404 Not Found | ${SITE.title}`}>
+<Layout title={`404 | ${SITE.title}`}>
   <Header />
-
-  <main id="main-content">
-    <div class="not-found-wrapper">
-      <h1 aria-label="404 Not Found">404</h1>
-      <span aria-hidden="true">¯\_(ツ)_/¯</span>
-      <p>Page Not Found</p>
-      <LinkButton
-        href="/"
-        className="my-6 underline decoration-dashed underline-offset-8 text-lg"
-      >
-        Go back home
-      </LinkButton>
-    </div>
+  <main id="main-content" class="not-found">
+    <div class="margin-kicker">404 · Page not found</div><h1
+      class="margin-heading"
+    >
+      This story is missing.
+    </h1><p>
+      The address may have moved, or the page is no longer available.
+    </p><a class="margin-button" href="/">Back to the journal →</a>
   </main>
-
   <Footer />
 </Layout>
-
 <style>
-  #main-content {
-    @apply mx-auto flex max-w-3xl flex-1 items-center justify-center;
+  .not-found {
+    min-height: 62vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+    text-align: center;
   }
-  .not-found-wrapper {
-    @apply mb-14 flex flex-col items-center justify-center;
+  .not-found h1 {
+    margin: 18px 0;
+    font-size: clamp(3rem, 8vw, 6rem);
   }
-  .not-found-wrapper h1 {
-    @apply text-9xl font-bold text-skin-accent;
-  }
-  .not-found-wrapper p {
-    @apply mt-4 text-2xl sm:text-3xl;
+  .not-found p {
+    margin: 0 0 28px;
+    color: rgb(var(--color-muted));
   }
 </style>

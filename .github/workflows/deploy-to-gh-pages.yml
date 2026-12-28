@@ -18,6 +18,10 @@ jobs:
           show-progress: false
       - name: Install, build, and upload site
         uses: withastro/action@v4
+        with:
+          node-version: 24
+      - name: Run regression tests
+        run: npm test
 
   deploy:
     name: Deploy
