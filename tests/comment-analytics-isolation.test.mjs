@@ -189,7 +189,7 @@ test("header attaches on a full load and a failed theme write still updates the 
   const events = [];
   env.window.addEventListener("theme-change", event => events.push(event.detail));
   env.context.CustomEvent = CustomEvent;
-  const script = read("src/components/Header.astro").match(/<script>([\s\S]*?)<\/script>/)[1];
+  const script = read("src/components/Header.astro").match(/<script>([\s\S]*?)<\/script>/i)[1];
   env.run(scriptJs(script));
   button.dispatchEvent(new Event("click"));
   assert.deepEqual(events, ["light"]);
@@ -232,7 +232,7 @@ function mountComments(env) {
   env.context.GiscusWidget = class {
     constructor() { env.context.localStorage.getItem("giscus-session"); }
   };
-  const script = post.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^\s*import.*$/m, "");
+  const script = post.match(/<script>([\s\S]*?)<\/script>/i)[1].replace(/^\s*import.*$/m, "");
   env.run(scriptJs(script));
   env.document.dispatchEvent(new Event("astro:page-load"));
   return { widgets, status, swap(href) {
